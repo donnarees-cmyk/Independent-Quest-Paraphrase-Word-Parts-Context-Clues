@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Quest: Paraphrase, Word Parts & Context Clues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B3261E;--green:#2E7D32;--dk:#1F4D2B;--blue:#1D3FCF;--gold:#F2B705;--cream:#FFFBF2;--ink:#1d1d1f;--soft:#F4F7F4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,Verdana,sans-serif;font-size:19px;line-height:1.55}
+header{background:linear-gradient(135deg,var(--dk),var(--green));color:#fff;padding:18px 16px 22px;text-align:center;border-bottom:6px solid var(--red)}
+header img.logo{max-height:90px;margin-bottom:6px}
+h1{font-family:Fredoka,sans-serif;font-size:clamp(26px,5vw,40px);margin:4px 0}
+.sub{opacity:.95;font-size:17px}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:3px 12px;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:16px}
+.howto{background:#fff;border:2px dashed var(--blue);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:17px}
+.namebox{background:#fff;border:3px solid var(--gold);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.namebox input{font-size:20px;padding:8px 12px;border:2px solid #bbb;border-radius:10px;width:min(100%,360px);font-family:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{flex:1 1 150px;border:none;border-radius:12px;padding:12px 8px;color:#fff;font-family:Fredoka,sans-serif;font-size:18px;cursor:pointer;opacity:.75}
+.tab.on{opacity:1;outline:4px solid var(--gold)}
+.tab .ck{display:block;font-size:14px;font-family:Nunito}
+.bar{height:14px;background:#e3e3e3;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));width:0;transition:width .4s}
+section.card{background:#fff;border-radius:18px;box-shadow:0 3px 12px rgba(0,0,0,.08);padding:18px 18px 22px;margin-bottom:18px;border-top:8px solid var(--c,var(--green))}
+h2{font-family:Fredoka,sans-serif;font-size:30px;margin:0 0 6px;color:var(--c,var(--green))}
+h3{font-family:Fredoka,sans-serif;font-size:22px;margin:18px 0 6px}
+.std{font-size:14px;color:#555;margin-bottom:8px}
+.teach{background:var(--soft);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0}
+.teach ul{margin:6px 0;padding-left:22px}
+.passage{background:#FFF8E6;border:2px solid #EBC874;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:20px}
+.passage .ptitle{font-family:Fredoka,sans-serif;font-size:22px;text-align:center;margin-bottom:6px}
+.poem{white-space:pre-line;font-style:italic}
+.note{background:#EAF0FF;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:18px}
+.speak{background:var(--blue);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:15px;cursor:pointer;font-family:inherit;margin:4px 0}
+.q{border:2px solid #e2e2e2;border-radius:14px;padding:12px 14px;margin:14px 0}
+.q .qt{font-weight:800;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #c9c9c9;border-radius:12px;padding:10px 14px;margin:7px 0;font-size:18px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:#E3F4E4;border-color:var(--green);font-weight:800}
+.opt.wrong{background:#FBE4E2;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:8px 12px;margin-top:6px;font-size:17px}
+.fb.ok{background:#E3F4E4}.fb.no{background:#FBE4E2}
+.next{display:block;margin:14px auto 0;background:var(--c,var(--green));color:#fff;border:none;border-radius:14px;padding:12px 26px;font-size:20px;font-family:Fredoka,sans-serif;cursor:pointer}
+.finish{background:#fff;border:4px solid var(--gold);border-radius:18px;padding:18px;text-align:center}
+.finish button{background:var(--red);color:#fff;border:none;border-radius:14px;padding:14px 28px;font-size:22px;font-family:Fredoka,sans-serif;cursor:pointer}
+.finish button:disabled{background:#aaa;cursor:not-allowed}
+.score{font-family:Fredoka,sans-serif;font-size:56px;color:var(--green);margin:6px 0}
+.stars{font-size:40px}
+.shot{background:var(--red);color:#fff;border-radius:12px;padding:10px;font-size:20px;font-weight:800;margin-top:10px}
+footer{text-align:center;font-size:13px;color:#777;padding:20px}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<header>
+  <img class="logo" src="logo.png" alt="" onerror="this.remove()">
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="app"></main>
+<footer>Mrs. Rees · 6th Grade ELA · Unit 2 Review</footer>
+<script>
+const D = {"id": "fri-quest-1211", "type": "quest", "title": "Independent Quest: Paraphrase, Word Parts & Context Clues", "sub": "Friday, December 11 · Unit 2 Review", "standards": ["Paraphrase · ELA.6.R.3.2", "Word Parts · ELA.6.V.1.2", "Context Clues & Reference · ELA.6.V.1.3"], "howto": "⭐ <b>Your mission:<\/b> Type your name, then complete all 3 stations. You get <b>one try<\/b> per question, so read carefully! Tap 🔊 to hear it read aloud. Your work saves on your iPad. When every station has a ✅, open <b>🏆 My Score<\/b> and take a screenshot.", "sections": [{"name": "Paraphrase Press", "emoji": "📰", "color": "#1D3FCF", "std": "ELA.6.R.3.2", "passages": [{"title": "The Winter Visitors", "text": "(1) Each winter, thousands of sandhill cranes fly south from the Great Lakes to spend the colder months in Florida. (2) The birds travel in large groups, stopping to rest and eat in open fields along the way. (3) Although cranes can live more than twenty years, they usually raise only one or two chicks each year, which makes protecting their wetland homes important. (4) Scientists track the birds with tiny bands on their legs so they can learn where the cranes go and how many survive the long trip."}], "questions": [{"q": "Which is the BEST paraphrase of sentence 1?", "options": ["Sandhill cranes are the prettiest birds in Florida.", "Cranes live in the Great Lakes.", "Every winter, large numbers of sandhill cranes migrate from the Great Lakes to Florida for the cold season.", "Florida is warmer than the Great Lakes, so everyone should move there."], "answer": 2, "why": "It keeps every key idea (when, who, from where, to where) in new words with no opinion added."}, {"q": "Which paraphrase of sentence 3 CHANGES the meaning?", "options": ["Cranes live a long time but have few chicks, so their wetlands need protection.", "Cranes have many chicks every year, so wetlands are not important.", "Sandhill cranes can live 20+ years yet raise few young each year, making wetland protection important.", "Because cranes have only one or two babies a year, even though they live over 20 years, saving their wetlands matters."], "answer": 1, "why": "The original says cranes have only one or two chicks and wetlands ARE important. This choice flips both ideas."}, {"q": "A student wrote: \"Scientists put bands on cranes.\" What is wrong with this paraphrase of sentence 4?", "options": ["It leaves out WHY scientists band the birds", "It adds an opinion", "It uses too many of the author's words", "Nothing is wrong"], "answer": 0, "why": "A paraphrase keeps all important ideas. The reason (to learn where they go and how many survive) is missing."}, {"q": "Which paraphrase of sentence 2 adds information that is NOT in the text?", "options": ["Traveling in groups, the birds pause in open fields to eat and rest.", "The birds move in large groups, resting and feeding in fields on the way.", "The cranes fly together and stop at fast-food restaurants to eat.", "The cranes fly in big flocks and stop in fields to rest and eat."], "answer": 2, "why": "The text says \"open fields.\" Adding restaurants is new (and silly!) information."}]}, {"name": "Word Part Workshop", "emoji": "🧩", "color": "#B3261E", "std": "ELA.6.V.1.2", "passages": [{"title": "Word Part Key", "text": "<b>un-, dis-, im-<\/b> = not · <b>re-<\/b> = again · <b>pre-<\/b> = before · <b>mis-<\/b> = wrongly · <b>trans-<\/b> = across · <b>-less<\/b> = without · <b>-ful<\/b> = full of · <b>-able<\/b> = can be · <b>-or/-er<\/b> = one who · <b>-ness<\/b> = state of"}], "questions": [{"q": "The elf misplaced the list of names. What does \"misplaced\" mean?", "options": ["Did not place", "Put in the wrong place", "Placed again", "Placed before"], "answer": 1, "why": "<i>mis-<\/i> means wrongly, so misplaced means put in the wrong place."}, {"q": "Which word means \"without fear\"?", "options": ["Fearful", "Unfear", "Fearless", "Refear"], "answer": 2, "why": "<i>-less<\/i> means without, so fearless means without fear."}, {"q": "The movers will transport the piano across town. The prefix trans- helps you know that transport means", "options": ["to break into pieces", "to carry again", "to play music", "to carry from one place to another"], "answer": 3, "why": "<i>trans-<\/i> means across, and <i>port<\/i> means carry, so transport means to carry across."}, {"q": "Which word means \"not able to be predicted\"?", "options": ["Prediction", "Predictable", "Unpredictable", "Predictor"], "answer": 2, "why": "<i>un-<\/i> (not) + <i>predict<\/i> + <i>-able<\/i> (can be) = not able to be predicted."}, {"q": "In the word \"kindness,\" what does the suffix -ness do?", "options": ["Makes it mean \"not kind\"", "Makes it mean \"kind again\"", "Turns it into a noun meaning \"the state of being kind\"", "Makes it mean \"one who is kind\""], "answer": 2, "why": "<i>-ness<\/i> means state of, and it turns the adjective <i>kind<\/i> into a noun."}, {"q": "Which word is built with a prefix meaning \"before\"?", "options": ["Impossible", "Preview", "Rewrite", "Dislike"], "answer": 1, "why": "<i>pre-<\/i> means before; preview means to view before."}]}, {"name": "Context Clue Code Breaker", "emoji": "🔐", "color": "#2E7D32", "std": "ELA.6.V.1.3", "passages": [{"title": "The Holiday Market", "text": "The holiday market was bustling, which means it was full of busy, hurrying people. Vendors, such as bakers, candle makers, and woodcarvers, called out to shoppers. Mia's grandmother was usually frugal, but tonight she was generous and bought gifts for the whole family. The hot cocoa was so delectable that Mia licked every drop from her cup. By the end of the night, Mia was weary; she yawned all the way home."}], "questions": [{"q": "What does \"bustling\" mean?", "options": ["Full of busy activity", "Closed for the night", "Cold and snowy", "Quiet and empty"], "answer": 0, "why": "Definition clue: \"which means it was full of busy, hurrying people.\""}, {"q": "Which type of context clue helps you understand \"vendors\"?", "options": ["Definition clue", "There is no clue", "Antonym clue", "Example clue"], "answer": 3, "why": "\"Such as bakers, candle makers, and woodcarvers\" gives examples of vendors (people who sell things)."}, {"q": "The word \"but\" shows that \"frugal\" is the OPPOSITE of \"generous.\" So frugal means", "options": ["in a hurry", "kind and giving", "rich", "careful with money; not spending much"], "answer": 3, "why": "Antonym clue: frugal is the opposite of generous, so it means careful about spending."}, {"q": "What does \"delectable\" mean?", "options": ["Too hot to drink", "Spilled", "Expensive", "Delicious"], "answer": 3, "why": "Mia licked every drop, so the cocoa must have tasted delicious."}, {"q": "A thesaurus lists these words for <b>weary<\/b>: <i>tired, exhausted, sleepy, energetic<\/i>. Which word is an ANTONYM of weary?", "options": ["Sleepy", "Tired", "Energetic", "Exhausted"], "answer": 2, "why": "An antonym is an opposite. Energetic means full of energy, the opposite of weary."}, {"q": "Mia ran around the market for three hours and could barely keep her eyes open. Using a thesaurus, which synonym for \"tired\" is the MOST precise for how she felt?", "options": ["Sleepy", "Lazy", "Bored", "Exhausted"], "answer": 3, "why": "Exhausted means extremely tired, which fits three hours of running and barely keeping her eyes open better than the other choices."}]}]};
+const KEY = "rees-" + D.id;
+let S = {name:"", ans:{}, done:false, tab:0};
+try { if (/[?&]reset=1/.test(location.search)) localStorage.removeItem(KEY); } catch(e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+const QUEST = D.type === "quest";
+
+/* ---- read-aloud: Google US English only ---- */
+let VOICE = null;
+function pickVoice(){
+  const v = speechSynthesis.getVoices();
+  VOICE = v.find(x => x.name === "Google US English") || v.find(x => x.lang === "en-US" && /Google/i.test(x.name)) || v.find(x => x.lang === "en-US") || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function plain(h){ const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/ELA\.[\w.]+/g, ""); }
+function speak(t){
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(plain(t));
+  if (VOICE) u.voice = VOICE; u.lang = "en-US"; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+function spk(t){ const b = document.createElement("button"); b.className = "speak"; b.textContent = "🔊 Read to me"; b.onclick = () => speak(t); return b; }
+
+/* ---- helpers ---- */
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const allQs = () => D.sections.flatMap((s, si) => s.questions.map((q, qi) => si + "-" + qi));
+const answered = () => allQs().filter(k => S.ans[k] != null);
+const correct = () => allQs().filter(k => { const [si, qi] = k.split("-"); return S.ans[k] === D.sections[si].questions[qi].answer; });
+
+document.getElementById("title").textContent = D.title;
+document.getElementById("sub").textContent = D.sub;
+const chips = document.getElementById("chips");
+D.standards.forEach(s => chips.appendChild(el("span", "chip", s)));
+
+const app = document.getElementById("app");
+function render(){
+  app.innerHTML = "";
+  app.appendChild(el("div", "howto", D.howto));
+  if (QUEST){
+    const nb = el("div", "namebox", "<b>✏️ Type your first and last name:</b><br>");
+    const inp = el("input"); inp.value = S.name; inp.placeholder = "First and last name";
+    inp.oninput = () => { S.name = inp.value; save(); };
+    nb.appendChild(inp); app.appendChild(nb);
+  }
+  const bar = el("div", "bar"); const fill = el("div"); bar.appendChild(fill); app.appendChild(bar);
+  fill.style.width = (100 * answered().length / allQs().length) + "%";
+
+  const tabs = el("div", "tabs");
+  D.sections.forEach((s, i) => {
+    const done = s.questions.every((q, qi) => S.ans[i + "-" + qi] != null);
+    const t = el("button", "tab" + (S.tab === i ? " on" : ""), s.emoji + " " + s.name + "<span class='ck'>" + (done ? "✅ done" : (i + 1) + " of " + D.sections.length) + "</span>");
+    t.style.background = s.color; t.onclick = () => { S.tab = i; save(); render(); window.scrollTo(0, tabs.offsetTop - 8); };
+    tabs.appendChild(t);
+  });
+  if (QUEST) {
+    const t = el("button", "tab" + (S.tab === D.sections.length ? " on" : ""), "🏆 My Score<span class='ck'>finish</span>");
+    t.style.background = "#7A5A00"; t.onclick = () => { S.tab = D.sections.length; save(); render(); };
+    tabs.appendChild(t);
+  }
+  app.appendChild(tabs);
+
+  if (QUEST && S.tab === D.sections.length) { app.appendChild(finishCard()); return; }
+  const si = Math.min(S.tab, D.sections.length - 1), s = D.sections[si];
+  const c = el("section", "card"); c.style.setProperty("--c", s.color);
+  c.appendChild(el("h2", null, s.emoji + " " + s.name));
+  if (s.std) c.appendChild(el("div", "std", s.std));
+  (s.teach || []).forEach(t => { const b = el("div", "teach", t); b.prepend(spk(t)); c.appendChild(b); });
+  (s.passages || []).forEach(p => {
+    const box = el("div", "passage");
+    if (p.title) box.appendChild(el("div", "ptitle", p.title));
+    box.appendChild(spk((p.title ? p.title + ". " : "") + p.text));
+    box.appendChild(el("div", p.poem ? "poem" : "", p.text));
+    c.appendChild(box);
+    if (p.note) c.appendChild(el("div", "note", "👩‍🏫 " + p.note));
+  });
+  if (s.questions.length) c.appendChild(el("h3", null, QUEST ? "Answer the questions (one try each!)" : "🙋 Let's check together"));
+  s.questions.forEach((q, qi) => c.appendChild(qBox(q, si + "-" + qi)));
+  const nx = el("button", "next", si < D.sections.length - 1 ? "Next ➜ " + D.sections[si + 1].name : (QUEST ? "Go to My Score 🏆" : "🎉 Lesson complete!"));
+  nx.onclick = () => {
+    if (si < D.sections.length - 1 || QUEST) { S.tab = si + 1; save(); render(); window.scrollTo(0, 0); }
+    else { confetti(); }
+  };
+  c.appendChild(nx);
+  app.appendChild(c);
+}
+
+function qBox(q, key){
+  const box = el("div", "q");
+  const qt = el("div", "qt", q.q); box.appendChild(qt);
+  box.appendChild(spk(q.q + ". " + q.options.map((o, i) => "ABCD"[i] + ". " + o).join(". ")));
+  const picked = S.ans[key];
+  const locked = QUEST ? picked != null : picked === q.answer;
+  q.options.forEach((o, i) => {
+    const b = el("button", "opt", "<b>" + "ABCD"[i] + ".</b> " + o);
+    if (picked != null) {
+      if (i === q.answer && (QUEST || picked === q.answer)) b.classList.add("right");
+      if (i === picked && picked !== q.answer) b.classList.add("wrong");
+    }
+    b.disabled = locked;
+    b.onclick = () => { S.ans[key] = i; save(); render(); };
+    box.appendChild(b);
+  });
+  if (picked != null) {
+    const ok = picked === q.answer;
+    const msg = QUEST ? (ok ? "✅ Correct! " : "❌ Not quite. The answer is " + "ABCD"[q.answer] + ". ") + q.why
+                      : (ok ? "✅ Yes! " + q.why : "🤔 Not yet. Look back at the clues and try again.");
+    box.appendChild(el("div", "fb " + (ok ? "ok" : "no"), msg));
+  }
+  return box;
+}
+
+function finishCard(){
+  const f = el("section", "finish");
+  const total = allQs().length, got = correct().length, ans = answered().length;
+  if (!S.done) {
+    f.appendChild(el("h2", null, "🏆 Ready to finish?"));
+    f.appendChild(el("p", null, "You answered <b>" + ans + " of " + total + "</b> questions." + (ans < total ? " Go back and answer the rest first! Look for stations without a ✅." : "")));
+    if (!S.name.trim()) f.appendChild(el("p", null, "⚠️ Type your name at the top first."));
+    const b = el("button", null, "Finish & See My Score 🎉");
+    b.disabled = ans < total || !S.name.trim();
+    b.onclick = () => { S.done = true; save(); render(); confetti(); };
+    f.appendChild(b);
+  } else {
+    const pct = Math.round(100 * got / total);
+    const stars = pct >= 90 ? "⭐⭐⭐" : pct >= 70 ? "⭐⭐" : "⭐";
+    f.appendChild(el("h2", null, "🎄 Quest Complete! 🎄"));
+    f.appendChild(el("div", null, "<b>" + S.name + "</b> · " + D.sub));
+    f.appendChild(el("div", "score", got + " / " + total));
+    f.appendChild(el("div", "stars", stars));
+    f.appendChild(el("p", null, pct + "% · " + (pct >= 90 ? "Skill unlocked! You're a Literacy Locksmith! 🔑" : pct >= 70 ? "Nice work! Review the ones you missed. 🔑" : "Keep practicing! Use the study guide to review. 🔑")));
+    const missed = allQs().filter(k => { const [si, qi] = k.split("-"); return S.ans[k] !== D.sections[si].questions[qi].answer; })
+      .map(k => { const [si, qi] = k.split("-"); return D.sections[si].name + " #" + (+qi + 1); });
+    if (missed.length) f.appendChild(el("p", null, "<b>To review:</b> " + missed.join(", ")));
+    f.appendChild(el("div", "shot", "📸 Take a screenshot of this score now! Then upload it in Canvas and tap Submit."));
+    setTimeout(confetti, 300);
+  }
+  return f;
+}
+
+/* ---- confetti ---- */
+function confetti(){
+  const cv = document.getElementById("cf"), x = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#B3261E","#2E7D32","#1D3FCF","#F2B705","#ffffff"];
+  const P = Array.from({length: 180}, () => ({x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, r: 5 + Math.random() * 6, c: cols[Math.floor(Math.random() * 5)], vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3, a: Math.random() * 6}));
+  let n = 0;
+  (function f(){ x.clearRect(0, 0, cv.width, cv.height);
+    P.forEach(p => { p.y += p.vy; p.x += p.vx; p.a += .1; x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillRect(-p.r/2, -p.r/2, p.r, p.r * 1.6); x.restore(); });
+    if (++n < 240) requestAnimationFrame(f); else x.clearRect(0, 0, cv.width, cv.height); })();
+}
+render();
+</script>
+</body>
+</html>
